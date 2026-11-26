@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page transitions: opt in before any external CSS, and reveal once <main> is parsed -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="expect" href="#main" blocking="render" />
+
+  <title>About | CS Technologies</title>
+  <meta name="description" content="CS Technologies is an IT training institute in Islamabad teaching Networking, Cyber Security and Cloud since 2018." />
+  <meta name="theme-color" content="#1d2170" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About | CS Technologies" />
+  <meta property="og:description" content="Hands-on Networking, Cyber Security and Cloud certification training with real lab equipment." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Set theme before paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { if (sessionStorage.getItem("cs-loaded")) document.documentElement.classList.add("no-loader"); } catch (e) {}
+      try {
+        var saved = localStorage.getItem("cs-theme");
+        var theme = saved || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/orbit.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <!-- seo:start -->
+  <link rel="canonical" href="https://raza-mustafa.netlify.app/about.html" />
+  <meta property="og:url" content="https://raza-mustafa.netlify.app/about.html" />
+  <meta property="og:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <meta name="twitter:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <!-- seo:end -->
+</head>
+<body data-page="about">
+  <script src="js/layout.js"></script>
+ 
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="orbit" aria-hidden="true">
+        <span class="orbit__ring orbit__ring--1"></span>
+        <span class="orbit__ring orbit__ring--2"></span>
+      </div>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">About</span></nav>
+        <h1 class="page-hero__title" id="page-title">About CS Technologies</h1>
+        <p class="page-hero__lead">Your gateway to a successful career in the tech industry: hands-on Networking, Cyber Security and Cloud training in Blue Area, Islamabad.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-split">
+        <div data-reveal>
+          <div class="section-head" style="margin-bottom:var(--sp-5)"><h2 class="section-title">Training that gets people hired</h2></div>
+          <div class="prose">
+            <p>CS Technologies started in 2018 with a simple idea: people learn IT best by doing it. So every course is built around hands-on labs on real Cisco routers, switches and firewalls, and live cloud environments, not just slides and simulators.</p>
+            <p>Each course maps to an official certification exam, and every trainer is a working professional who holds the certification they teach. Since we opened, more than 2,500 students have trained with us.</p>
+          </div>
+        </div>
+        <div class="stats" style="grid-template-columns:1fr 1fr" data-reveal>
+          <div class="stat"><div class="stat__value">2018</div><p class="stat__label">Founded in Islamabad</p></div>
+          <div class="stat"><div class="stat__value">2,500+</div><p class="stat__label">Students trained</p></div>
+          <div class="stat" style="border-left:0;border-top:1px solid var(--border)"><div class="stat__value">85%</div><p class="stat__label">Exam pass rate</p></div>
+          <div class="stat" style="border-top:1px solid var(--border)"><div class="stat__value">10+</div><p class="stat__label">Certification courses</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section--tight" aria-labelledby="vm-title">
+      <div class="container">
+        <h2 class="sr-only" id="vm-title">Vision and mission</h2>
+        <div class="values" style="grid-template-columns:1fr 1fr">
+          <article class="bento__item spotlight" data-reveal><span class="bento__icon"><svg aria-hidden="true"><use href="#i-target"/></svg></span><h3>Our vision</h3><p>To provide top-quality technical training that helps individuals and businesses reach their full potential in technology, through quality education and hands-on experience.</p></article>
+          <article class="bento__item spotlight" style="--i:1" data-reveal><span class="bento__icon"><svg aria-hidden="true"><use href="#i-route"/></svg></span><h3>Our mission</h3><p>To close the gap between ambition and achievement by building students' knowledge, skills and confidence in technology, while encouraging innovation, critical thinking and professional growth.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-head" data-reveal><h2 class="section-title" id="values-title">How we teach</h2></div>
+        <div class="values">
+          <article class="bento__item spotlight" data-reveal><span class="bento__icon"><svg aria-hidden="true"><use href="#i-server"/></svg></span><h3>Hands-on first</h3><p>You practise every topic on physical equipment and cloud sandboxes, with 24/7 online lab access.</p></article>
+          <article class="bento__item spotlight" style="--i:1" data-reveal><span class="bento__icon"><svg aria-hidden="true"><use href="#i-badge"/></svg></span><h3>Taught by practitioners</h3><p>Trainers work in the field and hold the certifications they teach, so lessons reflect real jobs.</p></article>
+          <article class="bento__item spotlight" style="--i:2" data-reveal><span class="bento__icon"><svg aria-hidden="true"><use href="#i-briefcase"/></svg></span><h3>Focused on outcomes</h3><p>Mock exams, voucher guidance, CV reviews, interview prep and referrals to hiring partners.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="trainers-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal><h2 class="section-title" id="trainers-title">Meet your trainers</h2></div>
+        <div class="trainers" data-trainers></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div class="backdrop backdrop--dots"></div>
+          <h2 id="cta-title">Find your course</h2>
+          <p>Browse certification and free courses, or ask us which one suits your goals.</p>
+          <div class="cta-band__actions">
+            <a class="btn btn--primary magnetic" href="courses.html">Browse courses <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="contact.html">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/cs-core.js"></script>
+  <script src="js/pages/info.js"></script>
+  <script src="js/effects/spotlight.js" defer></script>
+  <script src="js/effects/magnetic.js" defer></script>
+  <script src="js/chat/markdown.js" defer></script>
+  <script src="js/chat/chat-widget.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

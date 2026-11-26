@@ -1,0 +1,142 @@
+/* ==========================================================================
+   CS Technologies — Design tokens ("Indigo Orbit")
+   Light lavender surfaces, frosted white cards, deep indigo hero.
+   Every color, size and timing value lives here. Change the brand here only.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: light theme (default) ---- */
+  --bg: #f4f5fd;
+  --bg-soft: #e9ebfb;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-solid: #ffffff;
+  --surface-2: #f1f2fd;
+  --surface-3: #e4e6fa;
+  --border: rgba(91, 79, 224, 0.1);
+  --border-strong: rgba(91, 79, 224, 0.2);
+  --card-edge: rgba(255, 255, 255, 0.9);
+  --text: #1b2a6b;          /* navy headings & text */
+  --text-soft: #3a4785;
+  --muted: #6b74a3;
+
+  --aurora-1: #5b4fe0;      /* indigo   — primary   */
+  --aurora-2: #8b7cf6;      /* lavender — secondary */
+  --aurora-3: #3b82f6;      /* blue     — tertiary  */
+  --gradient: linear-gradient(120deg, #5b4fe0 0%, #7c6cf2 50%, #3b82f6 100%);
+  --gradient-soft: linear-gradient(120deg, rgba(91, 79, 224, 0.1), rgba(124, 108, 242, 0.08) 50%, rgba(59, 130, 246, 0.1));
+
+  /* Hero stays deep indigo in both themes */
+  --hero-1: #6a5fe0;
+  --hero-2: #3b3fae;
+  --hero-3: #1d2170;
+  --hero-4: #141850;
+  --hero-text: #ffffff;
+  --hero-soft: #c9c7f0;
+
+  /* Status */
+  --status-open: #16a34a;
+  --status-upcoming: #d97706;
+  --status-closed: #64748b;
+  --status-hot: #e11d48;
+
+  /* Tracks */
+  --track-network: #0d9488;
+  --track-security: #e11d48;
+  --track-cloud: #2563eb;
+
+  --on-accent: #ffffff;
+  --glass: rgba(255, 255, 255, 0.78);
+
+  /* ---- Typography ---- */
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.2rem, 1.05rem + 0.5vw, 1.4rem);
+  --fs-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --fs-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+  --fs-hero: clamp(2.5rem, 1.3rem + 3.8vw, 4.4rem);
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+
+  /* ---- Spacing (4px base) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --section-y: clamp(64px, 9vw, 112px);
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+
+  /* ---- Shape & depth ---- */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(27, 42, 107, 0.05), 0 10px 28px -14px rgba(60, 64, 180, 0.22);
+  --shadow-2: 0 2px 6px rgba(27, 42, 107, 0.06), 0 28px 56px -24px rgba(60, 64, 180, 0.35);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 12px 32px -16px rgba(60, 64, 180, 0.28);
+  --glow-teal: 0 10px 28px -10px rgba(91, 79, 224, 0.6);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms;
+  --t-med: 320ms;
+  --t-slow: 700ms;
+
+  color-scheme: light;
+}
+
+/* ---- Dark theme: midnight indigo ---- */
+:root[data-theme="dark"] {
+  --bg: #0c0f2e;
+  --bg-soft: #11153a;
+  --surface: rgba(30, 36, 92, 0.55);
+  --surface-solid: #181d4d;
+  --surface-2: #1b2058;
+  --surface-3: #232a6a;
+  --border: rgba(167, 160, 255, 0.14);
+  --border-strong: rgba(167, 160, 255, 0.26);
+  --card-edge: rgba(167, 160, 255, 0.16);
+  --text: #eef0ff;
+  --text-soft: #c9cdf2;
+  --muted: #959cd0;
+
+  --aurora-1: #8b7cf6;
+  --aurora-2: #a99dff;
+  --aurora-3: #60a5fa;
+  --gradient: linear-gradient(120deg, #8b7cf6 0%, #a99dff 50%, #60a5fa 100%);
+  --gradient-soft: linear-gradient(120deg, rgba(139, 124, 246, 0.16), rgba(169, 157, 255, 0.1) 50%, rgba(96, 165, 250, 0.16));
+
+  --track-network: #2dd4bf;
+  --track-security: #fb7185;
+  --track-cloud: #60a5fa;
+
+  --status-open: #22c55e;
+  --status-upcoming: #f59e0b;
+  --status-hot: #f43f5e;
+
+  --on-accent: #ffffff;
+  --glass: rgba(17, 21, 58, 0.72);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.3), 0 28px 56px -24px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 16px 36px -20px rgba(0, 0, 0, 0.7);
+  --glow-teal: 0 10px 28px -10px rgba(139, 124, 246, 0.7);
+
+  color-scheme: dark;
+}

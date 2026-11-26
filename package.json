@@ -1,0 +1,17 @@
+{
+  "name": "cs-technologies",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CS Technologies website with a Groq-powered RAG course advisor",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "ingest": "node scripts/ingest.mjs",
+    "dev": "npm run ingest && netlify dev",
+    "models": "node scripts/list-models.mjs",
+    "test:rag": "npm run ingest && node scripts/test-rag.mjs",
+    "build": "npm run ingest && node scripts/seo.mjs"
+  }
+}

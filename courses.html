@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page transitions: opt in before any external CSS, and reveal once <main> is parsed -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="expect" href="#main" blocking="render" />
+
+  <title>Courses | CS Technologies</title>
+  <meta name="description" content="Browse CS Technologies certification, free and government-sponsored IT courses in Networking, Cyber Security and Cloud. Fees, durations and start dates." />
+  <meta name="theme-color" content="#1d2170" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Courses | CS Technologies" />
+  <meta property="og:description" content="Hands-on Networking, Cyber Security and Cloud certification training with real lab equipment." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Set theme before paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { if (sessionStorage.getItem("cs-loaded")) document.documentElement.classList.add("no-loader"); } catch (e) {}
+      try {
+        var saved = localStorage.getItem("cs-theme");
+        var theme = saved || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/orbit.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <!-- seo:start -->
+  <link rel="canonical" href="https://raza-mustafa.netlify.app/courses.html" />
+  <meta property="og:url" content="https://raza-mustafa.netlify.app/courses.html" />
+  <meta property="og:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <meta name="twitter:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <!-- seo:end -->
+</head>
+<body data-page="courses">
+  <script src="js/layout.js"></script>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="orbit" aria-hidden="true">
+        <span class="orbit__ring orbit__ring--1"></span>
+        <span class="orbit__ring orbit__ring--2"></span>
+      </div>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Courses</span></nav>
+        <h1 class="page-hero__title" id="page-title">Find the right course</h1>
+        <p class="page-hero__lead">Certification, free and government-sponsored programmes in Networking, Cyber Security and Cloud. Every course lists its fee, duration, trainer and next start date.</p>
+      </div>
+    </section>
+
+    <section class="listing" aria-label="Course list">
+      <div class="container">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Course type">
+            <button class="tab" type="button" role="tab" data-tab="all" aria-selected="true">All courses <span class="tab__count" data-tab-count>0</span></button>
+            <button class="tab" type="button" role="tab" data-tab="paid" aria-selected="false">Certification <span class="tab__count" data-tab-count>0</span></button>
+            <button class="tab" type="button" role="tab" data-tab="free" aria-selected="false">Free <span class="tab__count" data-tab-count>0</span></button>
+            <button class="tab" type="button" role="tab" data-tab="government" aria-selected="false">Government-sponsored <span class="tab__count" data-tab-count>0</span></button>
+          </div>
+
+          <div class="toolbar__row">
+            <form class="search-box" role="search" onsubmit="return false">
+              <label class="sr-only" for="course-q">Search courses</label>
+              <svg aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="course-q" type="search" placeholder="Search by course, exam or trainer" autocomplete="off" />
+            </form>
+            <label class="sr-only" for="f-sort">Sort by</label>
+            <select class="select" id="f-sort" data-filter="sort" style="width:auto">
+              <option value="popular">Most popular</option>
+              <option value="soon">Starting soonest</option>
+              <option value="fee-asc">Fee: low to high</option>
+              <option value="fee-desc">Fee: high to low</option>
+              <option value="duration">Shortest first</option>
+            </select>
+            <button class="btn btn--ghost btn--sm filter-toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="filters">Filters</button>
+          </div>
+
+          <div class="toolbar__row filters" id="filters" data-filter-panel>
+            <label><span class="sr-only">Track</span>
+              <select class="select" data-filter="track"><option value="">All tracks</option><option value="networking">Networking</option><option value="security">Cyber Security</option><option value="cloud">Cloud Computing</option><option value="general">General</option></select></label>
+            <label><span class="sr-only">Level</span>
+              <select class="select" data-filter="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+            <label><span class="sr-only">Status</span>
+              <select class="select" data-filter="status"><option value="">Any status</option><option value="open">Open</option><option value="upcoming">Upcoming</option><option value="closed">Closed</option></select></label>
+            <label><span class="sr-only">Mode</span>
+              <select class="select" data-filter="mode"><option value="">Online or on-campus</option><option value="online">Online</option><option value="campus">On-campus</option></select></label>
+            <label><span class="sr-only">Fee</span>
+              <select class="select" data-filter="fee"><option value="">Any fee</option><option value="free">Free</option><option value="lt40">Under PKR 40,000</option><option value="40to55">PKR 40,000 to 55,000</option><option value="gt55">Over PKR 55,000</option></select></label>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p class="results-bar__count" data-count aria-live="polite"></p>
+          <div class="chips" data-chips></div>
+        </div>
+
+        <div class="course-grid" data-grid aria-busy="false"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/cs-core.js"></script>
+  <script src="js/effects/spotlight.js" defer></script>
+  <script src="js/effects/magnetic.js" defer></script>
+  <script src="js/chat/markdown.js" defer></script>
+  <script src="js/chat/chat-widget.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/pages/courses.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page transitions: opt in before any external CSS, and reveal once <main> is parsed -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="expect" href="#main" blocking="render" />
+
+  <title>Admissions | CS Technologies</title>
+  <meta name="description" content="Apply for a CS Technologies course in four steps. One-time PKR 2,000 registration for paid courses." />
+  <meta name="theme-color" content="#1d2170" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Admissions | CS Technologies" />
+  <meta property="og:description" content="Hands-on Networking, Cyber Security and Cloud certification training with real lab equipment." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Set theme before paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { if (sessionStorage.getItem("cs-loaded")) document.documentElement.classList.add("no-loader"); } catch (e) {}
+      try {
+        var saved = localStorage.getItem("cs-theme");
+        var theme = saved || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/orbit.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <!-- seo:start -->
+  <link rel="canonical" href="https://raza-mustafa.netlify.app/admissions.html" />
+  <meta property="og:url" content="https://raza-mustafa.netlify.app/admissions.html" />
+  <meta property="og:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <meta name="twitter:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <!-- seo:end -->
+</head>
+<body data-page="admissions">
+  <script src="js/layout.js"></script>
+ 
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="orbit" aria-hidden="true">
+        <span class="orbit__ring orbit__ring--1"></span>
+        <span class="orbit__ring orbit__ring--2"></span>
+      </div>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Admissions</span></nav>
+        <h1 class="page-hero__title" id="page-title">Apply for a course</h1>
+        <p class="page-hero__lead">Four steps from choosing a course to your first class. Paid courses have a one-time PKR 2,000 registration fee; free courses cost nothing.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <ol class="steps" aria-label="How admission works">
+          <li class="step" data-reveal><span class="step__num" aria-hidden="true">1</span><h3>Choose a course</h3><p>Pick a course and a weekday, weekend or online batch.</p></li>
+          <li class="step" style="--i:1" data-reveal><span class="step__num" aria-hidden="true">2</span><h3>Apply</h3><p>Fill in the form below or message us on WhatsApp.</p></li>
+          <li class="step" style="--i:2" data-reveal><span class="step__num" aria-hidden="true">3</span><h3>Reserve your seat</h3><p>Pay the PKR 2,000 registration fee to confirm your place.</p></li>
+          <li class="step" style="--i:3" data-reveal><span class="step__num" aria-hidden="true">4</span><h3>Start classes</h3><p>Attend orientation, get lab access and begin.</p></li>
+        </ol>
+
+        <div class="form-layout" style="margin-top:var(--sp-8)">
+          <div class="form-card" data-form-card data-state="idle">
+            <h2>Application form</h2>
+            <p class="muted">Takes about a minute. Our admissions team will contact you to confirm your seat.</p>
+            <form name="admission" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-cs-form novalidate>
+              <input type="hidden" name="form-name" value="admission" />
+              <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+              <div class="form-grid">
+              <div class="field">
+                <label for="adm-name">Full name</label>
+                <input class="input" id="adm-name" name="name" type="text" autocomplete="name" required minlength="3" data-validate data-label="Full name" aria-describedby="adm-name-err" />
+                <p class="field__error" id="adm-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="adm-phone">Mobile number</label>
+                <input class="input" id="adm-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0312 3456789" required data-validate data-type="phone" data-label="Mobile number" aria-describedby="adm-phone-err" />
+                <p class="field__error" id="adm-phone-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="adm-email">Email <span class="opt">(optional)</span></label>
+                <input class="input" id="adm-email" name="email" type="email" autocomplete="email" data-validate data-label="Email" aria-describedby="adm-email-err" />
+                <p class="field__error" id="adm-email-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="adm-course">Course</label>
+                <select class="input select" id="adm-course" name="course" required data-validate data-label="Course" data-course-select data-allow-other aria-describedby="adm-course-err"><option value="">Choose a course</option></select>
+                <p class="field__error" id="adm-course-err" aria-live="polite"></p>
+              </div>
+                <fieldset class="field field--full">
+                  <legend>Preferred batch</legend>
+                  <div class="choice-group">
+                    <label class="choice"><input type="radio" name="batch" value="weekday" checked /><span>Weekday evening</span></label>
+                    <label class="choice"><input type="radio" name="batch" value="weekend" /><span>Weekend</span></label>
+                    <label class="choice"><input type="radio" name="batch" value="online" /><span>Online</span></label>
+                    <label class="choice"><input type="radio" name="batch" value="any" /><span>Any</span></label>
+                  </div>
+                </fieldset>
+              <div class="field field--full">
+                <label for="adm-msg">Anything we should know? <span class="opt">(optional)</span></label>
+                <textarea class="input" id="adm-msg" name="message" rows="4" placeholder="Your background, questions about the course, or a preferred start date" aria-describedby="adm-msg-err"></textarea>
+                <p class="field__error" id="adm-msg-err" aria-live="polite"></p>
+              </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn--primary magnetic" type="submit"><span class="spin" aria-hidden="true"></span>Submit application</button>
+                <p class="form-privacy">We only use your details to contact you about admission.</p>
+              </div>
+              <div class="form-error" data-form-error role="alert" tabindex="-1" hidden>
+              <span>Your application wasn't sent. Check your internet connection and try again, or <a href="https://wa.me/923015468049" target="_blank" rel="noopener">WhatsApp us on 0301 5468049</a>.</span>
+            </div>
+            </form>
+            <div class="form-success" data-form-success tabindex="-1" role="status">
+            <svg class="check-anim" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg>
+            <h2>Application received, <span data-success-name>there</span>!</h2>
+            <p>Our admissions team will contact you on your mobile number to confirm your seat and the registration fee. You can also WhatsApp us on 0301 5468049 any time.</p>
+            <p class="preview-note" data-preview-note hidden>Preview mode: forms are only sent once the site is live on Netlify.</p>
+            <button class="btn btn--ghost" type="button" data-form-again>Send another</button>
+          </div>
+          </div>
+
+          <div class="side-stack">
+            <div class="side-card">
+              <h2>Your course</h2>
+              <div data-course-summary></div>
+            </div>
+            <div class="side-card">
+            <h2>Talk to us directly</h2>
+            <div class="contact-list">
+              <a class="contact-item" href="tel:+92512348287"><span class="contact-item__icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Call</small><strong>051 2348287</strong></span></a>
+              <a class="contact-item" href="https://wa.me/923015468049" target="_blank" rel="noopener"><span class="contact-item__icon contact-item__icon--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><small>WhatsApp</small><strong>+92 301 5468049</strong></span></a>
+              
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/cs-core.js"></script>
+  <script src="js/pages/info.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/effects/spotlight.js" defer></script>
+  <script src="js/effects/magnetic.js" defer></script>
+  <script src="js/chat/markdown.js" defer></script>
+  <script src="js/chat/chat-widget.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

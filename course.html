@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page transitions: opt in before any external CSS, and reveal once <main> is parsed -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="expect" href="#main" blocking="render" />
+
+  <title>Course details | CS Technologies</title>
+  <meta name="description" content="Course details, fees, eligibility and upcoming batches at CS Technologies, Islamabad." />
+  <meta name="theme-color" content="#1d2170" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Course details | CS Technologies" />
+  <meta property="og:description" content="Hands-on Networking, Cyber Security and Cloud certification training with real lab equipment." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Set theme before paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { if (sessionStorage.getItem("cs-loaded")) document.documentElement.classList.add("no-loader"); } catch (e) {}
+      try {
+        var saved = localStorage.getItem("cs-theme");
+        var theme = saved || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/orbit.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <!-- seo:start -->
+  <link rel="canonical" href="https://raza-mustafa.netlify.app/course.html" />
+  <meta property="og:url" content="https://raza-mustafa.netlify.app/course.html" />
+  <meta property="og:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <meta name="twitter:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <!-- seo:end -->
+</head>
+<body data-page="course">
+  <script src="js/layout.js"></script>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="orbit" aria-hidden="true">
+        <span class="orbit__ring orbit__ring--1"></span>
+        <span class="orbit__ring orbit__ring--2"></span>
+      </div>
+      <div class="container" data-course-hero id="page-title"></div>
+    </section>
+    <section class="detail">
+      <div class="container" data-course></div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/cs-core.js"></script>
+  <script src="js/effects/spotlight.js" defer></script>
+  <script src="js/effects/magnetic.js" defer></script>
+  <script src="js/chat/markdown.js" defer></script>
+  <script src="js/chat/chat-widget.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/pages/course-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page transitions: opt in before any external CSS, and reveal once <main> is parsed -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="expect" href="#main" blocking="render" />
+
+  <title>Batch schedule | CS Technologies</title>
+  <meta name="description" content="Upcoming weekday and weekend batch start dates for CS Technologies courses." />
+  <meta name="theme-color" content="#1d2170" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Batch schedule | CS Technologies" />
+  <meta property="og:description" content="Hands-on Networking, Cyber Security and Cloud certification training with real lab equipment." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Set theme before paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { if (sessionStorage.getItem("cs-loaded")) document.documentElement.classList.add("no-loader"); } catch (e) {}
+      try {
+        var saved = localStorage.getItem("cs-theme");
+        var theme = saved || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/orbit.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <!-- seo:start -->
+  <link rel="canonical" href="https://raza-mustafa.netlify.app/schedule.html" />
+  <meta property="og:url" content="https://raza-mustafa.netlify.app/schedule.html" />
+  <meta property="og:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <meta name="twitter:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <!-- seo:end -->
+</head>
+<body data-page="schedule">
+  <script src="js/layout.js"></script>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="orbit" aria-hidden="true">
+        <span class="orbit__ring orbit__ring--1"></span>
+        <span class="orbit__ring orbit__ring--2"></span>
+      </div>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Schedule</span></nav>
+        <h1 class="page-hero__title" id="page-title">Batch schedule</h1>
+        <p class="page-hero__lead">Upcoming start dates for weekday evening and weekend batches. Reserve a seat with the one-time PKR 2,000 registration fee.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="sched-tools">
+          <label class="sr-only" for="sched-course">Course</label>
+          <select class="select" id="sched-course"></select>
+          <div class="seg" role="group" aria-label="Batch type">
+            <button type="button" data-kind="all" aria-pressed="true">All</button>
+            <button type="button" data-kind="weekday" aria-pressed="false">Weekday</button>
+            <button type="button" data-kind="weekend" aria-pressed="false">Weekend</button>
+          </div>
+        </div>
+        <table class="batches">
+          <thead><tr><th scope="col">Course</th><th scope="col">Starts</th><th scope="col">Status and fee</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+          <tbody data-schedule></tbody>
+        </table>
+        <p class="sched-note">Don't see your course? Most courses run a new batch every one to two months. <a class="link-arrow" href="https://wa.me/923015468049" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/cs-core.js"></script>
+  <script src="js/effects/spotlight.js" defer></script>
+  <script src="js/effects/magnetic.js" defer></script>
+  <script src="js/chat/markdown.js" defer></script>
+  <script src="js/chat/chat-widget.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/pages/schedule.js"></script>
+</body>
+</html>

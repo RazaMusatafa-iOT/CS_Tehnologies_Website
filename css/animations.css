@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Animations: keyframes, reveal classes, page intro, reduced motion
+   ========================================================================== */
+
+@keyframes blob-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, -40px) scale(1.1); }
+  100% { transform: translate(-40px, 50px) scale(0.95); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 0%, transparent); }
+}
+
+@keyframes led {
+  50% { opacity: 0.25; }
+}
+
+/* ---- Scroll reveal ----
+   Elements with [data-reveal] start hidden and animate in when JS adds .is-visible.
+   Without JS (html lacks .js) everything stays visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition:
+    opacity var(--t-slow) var(--ease-out),
+    transform var(--t-slow) var(--ease-out),
+    filter var(--t-slow) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---- Page intro: hero lines rise in sequence once on load ---- */
+.js .hero [data-intro] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.js .hero [data-intro] { animation: intro-failsafe 0s 6s forwards; } /* shows the hero even if JavaScript fails */
+@keyframes intro-failsafe { to { opacity: 1; transform: none; } }
+
+.js.is-loaded .hero [data-intro] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 110ms + 100ms);
+}
+
+/* ---- Reduced motion: show final states, stop loops ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js [data-reveal],
+  .js .hero [data-intro] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .marquee__track,
+  .marquee__group {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Page transitions
+   Modern browsers: cross-document View Transitions (header + chat stay put,
+   the page content fades/slides). Others: the .fx-fallback class (set by
+   layout.js) gives a similar fade with a little JavaScript in main.js.
+   ========================================================================== */
+@view-transition { navigation: auto; }
+
+.topbar { view-transition-name: topbar; }
+.site-header { view-transition-name: site-header; }
+.chat { view-transition-name: chat-widget; }
+
+::view-transition-old(root) { animation: vt-out 240ms var(--ease-in-out) both; }
+::view-transition-new(root) { animation: vt-in 460ms var(--ease-out) both; }
+::view-transition-group(site-header),
+::view-transition-group(topbar),
+::view-transition-group(chat-widget) { animation-duration: 0s; }
+
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-14px) scale(0.995); filter: blur(4px); }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(22px); filter: blur(6px); }
+}
+
+/* Fallback for browsers (or file://) without cross-document view transitions */
+.fx-fallback main,
+.fx-fallback .site-footer { animation: vt-in 460ms var(--ease-out) both; }
+
+.fx-fallback.is-leaving main,
+.fx-fallback.is-leaving .site-footer {
+  opacity: 0;
+  transform: translateY(-14px);
+  filter: blur(4px);
+  transition: opacity 220ms var(--ease-in-out), transform 220ms var(--ease-in-out), filter 220ms var(--ease-in-out);
+  animation: none;
+}
+
+/* Cards re-entering after a tab / filter / sort change */
+.course-grid.is-swapping > * {
+  animation: card-in 440ms var(--ease-out) both;
+  animation-delay: min(calc(var(--i, 0) * 45ms), 400ms);
+}
+
+.batches tbody.is-swapping tr {
+  animation: card-in 380ms var(--ease-out) both;
+}
+
+.batches tbody.is-swapping tr:nth-child(2) { animation-delay: 50ms; }
+.batches tbody.is-swapping tr:nth-child(3) { animation-delay: 100ms; }
+.batches tbody.is-swapping tr:nth-child(n + 4) { animation-delay: 150ms; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+  .fx-fallback main,
+  .fx-fallback .site-footer,
+  .course-grid.is-swapping > *,
+  .batches tbody.is-swapping tr { animation: none; }
+}

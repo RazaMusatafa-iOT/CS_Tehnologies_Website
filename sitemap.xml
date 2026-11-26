@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://raza-mustafa.netlify.app/about.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/admissions.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/contact.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/courses.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/</loc><lastmod>2026-11-26</lastmod><priority>1.0</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/schedule.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=ccna</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=ccnp</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=nse4</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=python-netauto</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=ceh</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=security-plus</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=soc-analyst</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=az104</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=aws-saa</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=rhcsa</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=it-fundamentals</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=networking-basics</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=cyber-awareness</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raza-mustafa.netlify.app/course.html?id=cloud-fundamentals</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+</urlset>

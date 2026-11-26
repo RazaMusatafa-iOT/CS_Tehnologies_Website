@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page transitions: opt in before any external CSS, and reveal once <main> is parsed -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="expect" href="#main" blocking="render" />
+
+  <title>CS Technologies | IT Certification Training in Islamabad</title>
+  <meta name="description" content="CS Technologies is an IT training institute in Islamabad offering hands-on CCNA, CCNP, CEH, Security+, Azure, AWS and Linux certification courses, plus free workshops. Weekday, weekend and online batches." />
+  <meta name="theme-color" content="#1d2170" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CS Technologies | IT Certification Training in Islamabad" />
+  <meta property="og:description" content="Hands-on Networking, Cyber Security and Cloud certification training with real lab equipment." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Set theme before paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { if (sessionStorage.getItem("cs-loaded")) document.documentElement.classList.add("no-loader"); } catch (e) {}
+      try {
+        var saved = localStorage.getItem("cs-theme");
+        var theme = saved || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/orbit.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "CS Technologies",
+    "description": "IT certification training institute in Islamabad for Networking, Cyber Security and Cloud Computing.",
+    "foundingDate": "2018",
+    "telephone": "+92 301 5468049",
+    "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" }
+  }
+  </script>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://raza-mustafa.netlify.app/" />
+  <meta property="og:url" content="https://raza-mustafa.netlify.app/" />
+  <meta property="og:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <meta name="twitter:image" content="https://raza-mustafa.netlify.app/assets/og-image.png" />
+  <!-- seo:end -->
+</head>
+<body data-page="home">
+  <script src="js/layout.js"></script>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="orbit" aria-hidden="true">
+        <span class="orbit__ring orbit__ring--1"></span>
+        <span class="orbit__ring orbit__ring--2"></span>
+        <span class="orbit__ring orbit__ring--3"></span>
+        <span class="orbit__arm orbit__arm--r2 orbit__arm--top" style="--a:0deg"><span class="orbit__node"><svg><use href="#i-network"/></svg></span></span>
+        <span class="orbit__arm orbit__arm--r2" style="--a:-40deg;--d:-5s"><span class="orbit__node"><svg><use href="#i-shield"/></svg></span></span>
+        <span class="orbit__arm orbit__arm--r2" style="--a:40deg;--d:-9s"><span class="orbit__node"><svg><use href="#i-cloud"/></svg></span></span>
+        <span class="orbit__arm orbit__arm--r1" style="--a:-58deg;--d:-3s"><span class="orbit__node"><svg><use href="#i-server"/></svg></span></span>
+        <span class="orbit__arm orbit__arm--r1" style="--a:58deg;--d:-12s"><span class="orbit__node"><svg><use href="#i-award"/></svg></span></span>
+      </div>
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <p class="hero__label" data-intro style="--i:0">
+              <span class="status status--open">Admissions open</span>
+              <span data-home="next-batch">Next CCNA batch starts 7 Dec 2026</span>
+            </p>
+
+            <h1 class="hero__title" id="hero-title">
+              <span class="line" data-intro style="--i:1">Build a career in</span>
+              <span class="line line--soft" data-intro style="--i:2">Networking, Cyber</span>
+              <span class="line line--soft" data-intro style="--i:3">Security &amp; Cloud.</span>
+            </h1>
+
+            <p class="hero__lead" data-intro style="--i:4">
+              Certification training in Islamabad since 2018. You practise on real Cisco routers, switches,
+              firewalls and live cloud sandboxes, taught by trainers who hold the certifications they teach.
+            </p>
+
+            <div class="hero__ctas" data-intro style="--i:5">
+              <a class="btn btn--primary magnetic" href="courses.html">
+                Explore courses <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <button class="btn btn--light magnetic" type="button" data-chat-open>
+                <svg aria-hidden="true"><use href="#i-sparkles"/></svg> Ask our AI advisor
+              </button>
+            </div>
+
+            <form class="hero-search" action="courses.html" method="get" role="search" data-intro style="--i:6">
+              <label class="sr-only" for="hero-q">Search courses</label>
+              <div class="hero-search__field">
+                <svg aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="hero-q" name="q" type="search" placeholder="Search a course or certification" autocomplete="off" />
+                <button class="btn btn--primary btn--sm" type="submit">Search</button>
+              </div>
+              <p class="hero-search__hint">
+                Try
+                <button type="button" data-search-hint="CCNA">CCNA</button>,
+                <button type="button" data-search-hint="Azure">Azure</button> or
+                <button type="button" data-search-hint="Ethical hacking">ethical hacking</button>
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Certification marquee (list duplicated once for a seamless loop) -->
+      <div class="marquee" aria-label="Certifications we train for">
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li class="marquee__item" style="--c:var(--track-network)"><i></i>CCNA 200-301</li>
+            <li class="marquee__item" style="--c:var(--track-network)"><i></i>CCNP Enterprise</li>
+            <li class="marquee__item" style="--c:var(--track-network)"><i></i>Fortinet NSE 4</li>
+            <li class="marquee__item" style="--c:var(--track-security)"><i></i>CEH v13</li>
+            <li class="marquee__item" style="--c:var(--track-security)"><i></i>CompTIA Security+</li>
+            <li class="marquee__item" style="--c:var(--track-security)"><i></i>SOC Analyst</li>
+            <li class="marquee__item" style="--c:var(--track-cloud)"><i></i>Azure AZ-104</li>
+            <li class="marquee__item" style="--c:var(--track-cloud)"><i></i>AWS Solutions Architect</li>
+            <li class="marquee__item" style="--c:var(--track-cloud)"><i></i>RHCSA Linux</li>
+            <li class="marquee__item" style="--c:var(--track-network)"><i></i>Python Network Automation</li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li class="marquee__item" style="--c:var(--track-network)"><i></i>CCNA 200-301</li>
+            <li class="marquee__item" style="--c:var(--track-network)"><i></i>CCNP Enterprise</li>
+            <li class="marquee__item" style="--c:var(--track-network)"><i></i>Fortinet NSE 4</li>
+            <li class="marquee__item" style="--c:var(--track-security)"><i></i>CEH v13</li>
+            <li class="marquee__item" style="--c:var(--track-security)"><i></i>CompTIA Security+</li>
+            <li class="marquee__item" style="--c:var(--track-security)"><i></i>SOC Analyst</li>
+            <li class="marquee__item" style="--c:var(--track-cloud)"><i></i>Azure AZ-104</li>
+            <li class="marquee__item" style="--c:var(--track-cloud)"><i></i>AWS Solutions Architect</li>
+            <li class="marquee__item" style="--c:var(--track-cloud)"><i></i>RHCSA Linux</li>
+            <li class="marquee__item" style="--c:var(--track-network)"><i></i>Python Network Automation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Stats ================= -->
+    <section class="stats-overlap" aria-label="CS Technologies in numbers">
+      <div class="container">
+        <div class="stats" data-reveal>
+          <div class="stat"><div class="stat__value"><span data-count="10">10</span>+</div><p class="stat__label">Certification courses</p></div>
+          <div class="stat"><div class="stat__value"><span data-count="2500">2,500</span>+</div><p class="stat__label">Students trained</p></div>
+          <div class="stat"><div class="stat__value"><span data-count="85">85</span>%</div><p class="stat__label">Exam pass rate</p></div>
+          <div class="stat"><div class="stat__value">24/7</div><p class="stat__label">Online lab access</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Course categories ================= -->
+    <section class="section" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title" id="cat-title">Paid, free or sponsored: pick how you want to start.</h2>
+          <p class="section-lead">Every programme is listed with its fee, duration, trainer and next start date, so you know exactly what you're signing up for.</p>
+        </div>
+
+        <div class="categories">
+          <a class="cat-tile spotlight" href="courses.html?type=paid" style="--c:var(--aurora-1)" data-reveal>
+            <span class="cat-tile__icon"><svg aria-hidden="true"><use href="#i-award"/></svg></span>
+            <h3>Certification courses</h3>
+            <p>Exam-mapped training for Cisco, CompTIA, EC-Council, Microsoft, AWS and Red Hat.</p>
+            <span class="cat-tile__foot"><span class="cat-tile__count" data-count-type="paid">10</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="cat-tile spotlight" href="courses.html?type=free" style="--c:var(--status-open);--i:1" data-reveal>
+            <span class="cat-tile__icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
+            <h3>Free courses</h3>
+            <p>Crash courses and workshops to test the waters before you commit.</p>
+            <span class="cat-tile__foot"><span class="cat-tile__count" data-count-type="free">4</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="cat-tile spotlight" href="courses.html?type=government" style="--c:var(--status-upcoming);--i:2" data-reveal>
+            <span class="cat-tile__icon"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span>
+            <h3>Government-sponsored</h3>
+            <p>No sponsored programmes are running right now. New ones will be announced here.</p>
+            <span class="cat-tile__foot"><span class="cat-tile__count" data-count-type="government">0</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="cat-tile spotlight" href="#roadmap" style="--c:var(--aurora-2);--i:3" data-reveal>
+            <span class="cat-tile__icon"><svg aria-hidden="true"><use href="#i-route"/></svg></span>
+            <h3>Career tracks</h3>
+            <p>Step-by-step paths from your first certification to a job-ready skill set.</p>
+            <span class="cat-tile__foot"><span class="cat-tile__count">3</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Training tracks ================= -->
+    <section class="section section--alt" aria-labelledby="tracks-title">
+      <div class="backdrop"><div class="blob blob--teal" style="top:-200px;left:-160px"></div><div class="blob blob--violet" style="bottom:-240px;right:-160px"></div></div>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title" id="tracks-title">Three tracks, one goal: getting you hired.</h2>
+          <p class="section-lead">Each course maps to an official certification exam and is taught through hands-on labs.</p>
+        </div>
+
+        <div class="tracks">
+          <article class="track-card spotlight" style="--c:var(--track-network)" data-reveal>
+            <div class="track-card__head">
+              <span class="track-card__icon"><svg aria-hidden="true"><use href="#i-network"/></svg></span>
+              <span class="pill pill--track pill--network" data-track-count="Networking">4 courses</span>
+            </div>
+            <h3>Networking</h3>
+            <p>Routing, switching, firewalls and automation on Cisco and Fortinet gear.</p>
+            <ul class="track-card__list" data-track-list="Networking">
+              <li><span>CCNA (200-301)</span><span>10 wks</span></li>
+              <li><span>CCNP Enterprise</span><span>16 wks</span></li>
+              <li><span>Fortinet NSE 4</span><span>6 wks</span></li>
+              <li><span>Python for Network Automation</span><span>6 wks</span></li>
+            </ul>
+          </article>
+
+          <article class="track-card spotlight" style="--c:var(--track-security);--i:1" data-reveal>
+            <div class="track-card__head">
+              <span class="track-card__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <span class="pill pill--track pill--security" data-track-count="Cyber Security">3 courses</span>
+            </div>
+            <h3>Cyber Security</h3>
+            <p>Ethical hacking, defensive security and Security Operations Centre skills.</p>
+            <ul class="track-card__list" data-track-list="Cyber Security">
+              <li><span>CompTIA Security+</span><span>8 wks</span></li>
+              <li><span>Certified Ethical Hacker</span><span>10 wks</span></li>
+              <li><span>SOC Analyst Bootcamp</span><span>8 wks</span></li>
+            </ul>
+          </article>
+
+          <article class="track-card spotlight" style="--c:var(--track-cloud);--i:2" data-reveal>
+            <div class="track-card__head">
+              <span class="track-card__icon"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span>
+              <span class="pill pill--track pill--cloud" data-track-count="Cloud Computing">3 courses</span>
+            </div>
+            <h3>Cloud Computing</h3>
+            <p>Azure, AWS and the Linux administration skills that run the cloud.</p>
+            <ul class="track-card__list" data-track-list="Cloud Computing">
+              <li><span>Linux Administration (RHCSA)</span><span>8 wks</span></li>
+              <li><span>Azure Administrator (AZ-104)</span><span>8 wks</span></li>
+              <li><span>AWS Solutions Architect</span><span>8 wks</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Featured courses ================= -->
+    <section class="section" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head section-head--split" data-reveal>
+          <div>
+            <h2 class="section-title" id="featured-title">Courses students start with</h2>
+          </div>
+          <a class="link-arrow" href="courses.html" data-home="all-link">See all 10 courses <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="course-grid" data-home="featured">
+          <article class="course-card spotlight" data-reveal>
+            <div class="course-card__top">
+              <span class="pill pill--track pill--network">Networking</span>
+              <span class="status status--hot">Filling fast</span>
+            </div>
+            <h3>CCNA (200-301)</h3>
+            <div class="course-card__meta">
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>10 weeks</span>
+              <span><svg aria-hidden="true"><use href="#i-user"/></svg>Abdul Waheed Khan</span>
+            </div>
+            <p class="course-card__desc">The most recognised entry-level networking certification. Install, configure and troubleshoot real networks.</p>
+            <div class="course-card__foot">
+              <span class="course-card__fee">PKR 35,000</span>
+              <a class="link-arrow" href="course.html?id=ccna">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="course-card course-card--security spotlight" style="--i:1" data-reveal>
+            <div class="course-card__top">
+              <span class="pill pill--track pill--security">Cyber Security</span>
+              <span class="status status--hot">Filling fast</span>
+            </div>
+            <h3>Certified Ethical Hacker (CEH v13)</h3>
+            <div class="course-card__meta">
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>10 weeks</span>
+              <span><svg aria-hidden="true"><use href="#i-user"/></svg>Malik Maaz Mehboob</span>
+            </div>
+            <p class="course-card__desc">Learn the tools and techniques used in real-world attacks so you can defend against them.</p>
+            <div class="course-card__foot">
+              <span class="course-card__fee">PKR 60,000</span>
+              <a class="link-arrow" href="course.html?id=ceh">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="course-card course-card--cloud spotlight" style="--i:2" data-reveal>
+            <div class="course-card__top">
+              <span class="pill pill--track pill--cloud">Cloud Computing</span>
+              <span class="status status--open">Open</span>
+            </div>
+            <h3>Microsoft Azure Administrator (AZ-104)</h3>
+            <div class="course-card__meta">
+              <span><svg aria-hidden="true"><use href="#i-clock"/></svg>8 weeks</span>
+              <span><svg aria-hidden="true"><use href="#i-user"/></svg>Gulnaz Mushtaq</span>
+            </div>
+            <p class="course-card__desc">Implement, manage and monitor identity, storage, compute and networking in Microsoft Azure.</p>
+            <div class="course-card__foot">
+              <span class="course-card__fee">PKR 45,000</span>
+              <a class="link-arrow" href="course.html?id=az104">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Career roadmap ================= -->
+    <section class="section section--alt" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title" id="roadmap-title">Know your next step before you start.</h2>
+          <p class="section-lead">Start with the foundation course, then stack certifications in the order employers expect.</p>
+        </div>
+
+        <div class="roadmap">
+          <div class="road" data-road>
+            <p class="road__name"><i></i>Networking</p>
+            <div class="road__path">
+              <span class="road__step">CCNA</span>
+              <span class="road__step">CCNP Enterprise</span>
+              <span class="road__step">Network Automation</span>
+              <span class="road__step road__step--goal">Network Engineer</span>
+            </div>
+          </div>
+          <div class="road road--security" data-road>
+            <p class="road__name"><i></i>Cyber Security</p>
+            <div class="road__path">
+              <span class="road__step">Security+</span>
+              <span class="road__step">CEH v13</span>
+              <span class="road__step">SOC Bootcamp</span>
+              <span class="road__step road__step--goal">SOC Analyst</span>
+            </div>
+          </div>
+          <div class="road road--cloud" data-road>
+            <p class="road__name"><i></i>Cloud Computing</p>
+            <div class="road__path">
+              <span class="road__step">Linux (RHCSA)</span>
+              <span class="road__step">AZ-104 or AWS SAA</span>
+              <span class="road__step road__step--goal">Cloud Engineer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Why us (bento) ================= -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title" id="why-title">Training that works the way the industry works.</h2>
+          <p class="section-lead">We teach the skills employers test for in interviews, and the confidence that comes from having done it on real gear.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento__item bento__item--tall spotlight" data-reveal>
+            <span class="bento__icon"><svg aria-hidden="true"><use href="#i-server"/></svg></span>
+            <div class="lab-rack" aria-hidden="true">
+              <div class="lab-rack__unit"><span>R1 · Cisco ISR</span><i class="lab-rack__led"></i><i class="lab-rack__led"></i></div>
+              <div class="lab-rack__unit"><span>SW1 · Catalyst</span><i class="lab-rack__led"></i><i class="lab-rack__led"></i><i class="lab-rack__led"></i></div>
+              <div class="lab-rack__unit"><span>FW1 · FortiGate</span><i class="lab-rack__led"></i></div>
+              <div class="lab-rack__unit"><span>Cloud sandbox</span><i class="lab-rack__led"></i><i class="lab-rack__led"></i><i class="lab-rack__led"></i></div>
+            </div>
+            <h3>Real equipment labs</h3>
+            <p>Practise on physical Cisco routers, switches and firewalls plus cloud sandboxes, not just simulators.</p>
+          </article>
+
+          <article class="bento__item bento__item--wide spotlight" style="--i:1" data-reveal>
+            <span class="bento__icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <h3>Flexible batches</h3>
+            <p>Weekday evening, weekend and online batches, so you can learn alongside a job or your studies.</p>
+          </article>
+
+          <article class="bento__item spotlight" style="--i:2" data-reveal>
+            <span class="bento__icon"><svg aria-hidden="true"><use href="#i-badge"/></svg></span>
+            <h3>Certified trainers</h3>
+            <p>Every instructor is a working professional who holds the certification they teach.</p>
+          </article>
+
+          <article class="bento__item spotlight" style="--i:3" data-reveal>
+            <span class="bento__icon"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+            <h3>Exam-focused</h3>
+            <p>Mapped to the latest exam blueprints, with mock exams and voucher guidance.</p>
+          </article>
+
+          <article class="bento__item spotlight" style="--i:4" data-reveal>
+            <span class="bento__icon"><svg aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+            <h3>Career support</h3>
+            <p>CV reviews, interview prep and referrals to hiring partners after you finish.</p>
+          </article>
+
+          <article class="bento__item spotlight" style="--i:5" data-reveal>
+            <span class="bento__icon"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <h3>Recorded sessions</h3>
+            <p>Missed a class? The recording is on the learning portal within 24 hours.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Upcoming batches ================= -->
+    <section class="section section--alt" aria-labelledby="batches-title">
+      <div class="container">
+        <div class="section-head section-head--split" data-reveal>
+          <div>
+            <h2 class="section-title" id="batches-title">Upcoming batches</h2>
+          </div>
+          <a class="link-arrow" href="schedule.html">Full timetable <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div data-reveal>
+          <table class="batches">
+            <thead>
+              <tr><th scope="col">Course</th><th scope="col">Starts</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr>
+            </thead>
+            <tbody data-home="batches">
+              <tr>
+                <td class="batches__course">CCNA<span class="batches__time">Mon, Wed, Fri, 7:00 to 9:00 PM</span></td>
+                <td class="batches__date">7 Dec 2026</td>
+                <td><span class="status status--hot">Filling fast</span></td>
+                <td><a class="btn btn--ghost btn--sm" href="admissions.html?course=ccna">Reserve a seat</a></td>
+              </tr>
+              <tr>
+                <td class="batches__course">Certified Ethical Hacker<span class="batches__time">Tue, Thu, 7:00 to 9:30 PM</span></td>
+                <td class="batches__date">8 Dec 2026</td>
+                <td><span class="status status--hot">Filling fast</span></td>
+                <td><a class="btn btn--ghost btn--sm" href="admissions.html?course=ceh">Reserve a seat</a></td>
+              </tr>
+              <tr>
+                <td class="batches__course">Microsoft Azure Administrator<span class="batches__time">Mon, Wed, 7:00 to 9:30 PM</span></td>
+                <td class="batches__date">9 Dec 2026</td>
+                <td><span class="status status--open">Open</span></td>
+                <td><a class="btn btn--ghost btn--sm" href="admissions.html?course=az104">Reserve a seat</a></td>
+              </tr>
+              <tr>
+                <td class="batches__course">CCNA weekend<span class="batches__time">Sat, Sun, 10:00 AM to 1:00 PM</span></td>
+                <td class="batches__date">12 Dec 2026</td>
+                <td><span class="status status--open">Open</span></td>
+                <td><a class="btn btn--ghost btn--sm" href="admissions.html?course=ccna">Reserve a seat</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Free + government ================= -->
+    <section class="section" aria-labelledby="free-title">
+      <div class="container">
+        <div class="section-head section-head--split" data-reveal>
+          <div>
+            <h2 class="section-title" id="free-title">Free courses and workshops</h2>
+            <p class="section-lead">Not sure IT is for you yet? Try a free session first. There's also a free career guidance seminar every month.</p>
+          </div>
+          <a class="link-arrow" href="courses.html?type=free">See all free courses <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="free-grid" data-home="free">
+          <a class="free-card" href="course.html?id=it-fundamentals" data-reveal>
+            <span class="free-card__tag">Free</span>
+            <h3>IT Fundamentals Crash Course</h3>
+            <p>2 weeks, 6 sessions, online</p>
+          </a>
+          <a class="free-card" href="course.html?id=networking-basics" style="--i:1" data-reveal>
+            <span class="free-card__tag">Free</span>
+            <h3>Networking Basics Workshop</h3>
+            <p>1 day, 4 hours, on campus</p>
+          </a>
+          <a class="free-card" href="course.html?id=cyber-awareness" style="--i:2" data-reveal>
+            <span class="free-card__tag">Free</span>
+            <h3>Cyber Security Awareness</h3>
+            <p>3 sessions, online</p>
+          </a>
+          <a class="free-card" href="course.html?id=cloud-fundamentals" style="--i:3" data-reveal>
+            <span class="free-card__tag">Free</span>
+            <h3>Cloud Fundamentals (AZ-900 prep)</h3>
+            <p>2 weeks, 4 sessions, online</p>
+          </a>
+        </div>
+
+        <div class="gov-empty" data-reveal>
+          <span class="gov-empty__icon"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span>
+          <div>
+            <h3>No government-sponsored programmes right now</h3>
+            <p>When a sponsored programme opens, it will be listed here with eligibility and how to apply.</p>
+          </div>
+          <a class="btn btn--ghost" href="https://wa.me/923015468049?text=Please%20notify%20me%20about%20government-sponsored%20courses" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-bell"/></svg> Notify me on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Trainers ================= -->
+    <section class="section section--alt" aria-labelledby="trainers-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <h2 class="section-title" id="trainers-title">Meet your trainers</h2>
+        </div>
+
+        <div class="trainers">
+          <article class="trainer spotlight" data-reveal>
+            <div class="trainer__avatar"><span>AW</span></div>
+            <h3>Abdul Waheed Khan</h3>
+            <p class="trainer__role">Networking instructor</p>
+            <div class="trainer__certs">
+              <span class="pill pill--track pill--network">CCNP Enterprise</span>
+              <span class="pill pill--track pill--network">CCNA</span>
+              <span class="pill pill--track pill--network">Fortinet NSE 4</span>
+            </div>
+          </article>
+          <article class="trainer spotlight" style="--i:1" data-reveal>
+            <div class="trainer__avatar"><span>MM</span></div>
+            <h3>Malik Maaz Mehboob</h3>
+            <p class="trainer__role">Cyber security instructor</p>
+            <div class="trainer__certs">
+              <span class="pill pill--track pill--security">CEH</span>
+              <span class="pill pill--track pill--security">Security+</span>
+              <span class="pill pill--track pill--security">CySA+</span>
+            </div>
+          </article>
+          <article class="trainer spotlight" style="--i:2" data-reveal>
+            <div class="trainer__avatar"><span>GM</span></div>
+            <h3>Gulnaz Mushtaq</h3>
+            <p class="trainer__role">Cloud computing instructor</p>
+            <div class="trainer__certs">
+              <span class="pill pill--track pill--cloud">AZ-104</span>
+              <span class="pill pill--track pill--cloud">AWS SAA</span>
+              <span class="pill pill--track pill--cloud">RHCSA</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <div class="faq-aside" data-reveal>
+          <h2 class="section-title" id="faq-title">Common questions</h2>
+          <p class="section-lead">Can't find your answer? Ask the AI advisor, or message us on WhatsApp.</p>
+          <button class="btn btn--outline-glow" type="button" data-chat-open>
+            <svg aria-hidden="true"><use href="#i-sparkles"/></svg> Ask the AI advisor
+          </button>
+        </div>
+
+        <div class="accordion" data-reveal>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Do I need an IT degree to join?<span class="acc-trigger__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div class="acc-panel__inner"><p>No. Beginner courses like CCNA, Security+ and Linux start from the basics. Basic computer skills and an interest in IT are enough. Advanced courses such as CCNP list their prerequisites on the course page.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Are classes available online?<span class="acc-trigger__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div class="acc-panel__inner"><p>Yes. We run on-campus and online batches, and online students get 24/7 access to the virtual labs.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Is the exam fee included?<span class="acc-trigger__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div class="acc-panel__inner"><p>No. The course fee covers training only. The official exam voucher is bought separately, and we guide you through buying and booking it. There's also a one-time registration fee of PKR 2,000.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">Will I get a certificate?<span class="acc-trigger__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div class="acc-panel__inner"><p>Yes. You receive a CS Technologies course completion certificate. The official vendor certification (Cisco, CompTIA, Microsoft and so on) is awarded when you pass the vendor's exam.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">What if I miss a class?<span class="acc-trigger__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div class="acc-panel__inner"><p>Every session is recorded and uploaded to the learning portal within 24 hours, so you can catch up before the next class.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">Do you help with jobs?<span class="acc-trigger__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-6" role="region" aria-labelledby="faq-6-btn"><div class="acc-panel__inner"><p>Yes. After you finish, we offer CV reviews, interview preparation and referrals to our hiring partners.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Final CTA ================= -->
+    <section class="section section--tight" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div class="backdrop backdrop--dots"></div>
+          <h2 id="cta-title">Ready to start your IT career?</h2>
+          <p>Admissions are open for the upcoming batches. Registration is a one-time PKR 2,000.</p>
+          <div class="cta-band__actions">
+            <a class="btn btn--primary magnetic" href="admissions.html">Apply now <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="schedule.html"><svg aria-hidden="true"><use href="#i-calendar"/></svg> View schedule</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Netlify Forms reads forms from the HTML at deploy time; the visible newsletter form is added by layout.js -->
+  <form name="newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="email" name="email" /><input name="bot-field" />
+  </form>
+
+  <script src="js/effects/network-canvas.js" defer></script>
+  <script src="js/effects/spotlight.js" defer></script>
+  <script src="js/effects/magnetic.js" defer></script>
+  <script src="data/site-data.js"></script>
+  <script src="js/cs-core.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/chat/markdown.js" defer></script>
+  <script src="js/chat/chat-widget.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
